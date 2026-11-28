@@ -13,14 +13,6 @@ From the project root:
 docker compose up --build -d
 docker compose ps
 ```
-URLs:
-- App: http://localhost:5000
-- Health: http://localhost:5000/health
-- Metrics: http://localhost:5000/metrics
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000 (demo login admin / admin; change it outside a lab)
-- Kibana: http://localhost:5601
-- Elasticsearch: http://localhost:9200
 
 ## Task 1 — ELK centralized logs
 The Flask application emits structured log events to stdout and forwards JSON events to Logstash HTTP input on port 5044. Logstash writes them to Elasticsearch. You can also send a manual sample event:
