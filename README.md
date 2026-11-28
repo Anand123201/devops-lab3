@@ -48,10 +48,7 @@ Load test:
 ```bash
 python -m pip install locust
 locust -f loadtest/locustfile.py --host http://localhost:5000
-```
-Open http://localhost:8089, set users and spawn rate, and run. Record request rate, failures, and response-time percentiles.
-Unit tests:
-```bash
+
 python -m unittest discover -s tests -p 'test_app.py'
 ```
 Selenium smoke test (install Selenium and a matching browser driver):
