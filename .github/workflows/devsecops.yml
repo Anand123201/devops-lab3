@@ -1,0 +1,28 @@
+name: DevSecOps checks
+on:
+  push:
+  pull_request:
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt bandit pip-audit
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_app.py'
+      - name: Static security scan
+        run: bandit -r app.py -ll
+      - name: Dependency vulnerability scan
+        run: pip-audit -r requirements.txt
+      - name: Build image
+        run: docker build -t lab3-demo:${{ github.sha }} .
+      - name: Container image scan
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: lab3-demo:${{ github.sha }}
+          format: table
+          exit-code: "1"
+          severity: CRITICAL,HIGH
